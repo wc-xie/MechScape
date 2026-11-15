@@ -1,57 +1,72 @@
 # MechScape
 
-MechScape is a local-first scientific workspace for processing, visualizing, and analyzing spatial mechanomics experiments. The current desktop application combines a sandboxed Electron interface with the existing Python processing and registration engine.
+A local-first scientific desktop and Python SDK for spatial mechanomics and
+multimodal tissue analysis. The desktop, SDK, CLI, and local HTTP API share one
+scientific engine and compatible projects.
 
-## Features
+## Python SDK
 
-- **Spatial exploration** with linked channels, groups, lasso/rectangle/brush selection, PCA, and niche inspection.
-- **Guided processing** for optical merge, mechanomics layer construction, QC, and registration.
-- **Raw curve inspection and versioned re-fitting** without overwriting prior scientific results.
-- **Deterministic analyses** including group comparison, correlations, PCA, clustering, Moran/LISA, and variograms.
-- **Cohorts and provenance** with sample metadata, batch summaries, immutable result records, and job history.
-- **Portable snapshots** using editable `.mscape-project/` workspaces and read-only `.mscape` archives.
+Use Python 3.10–3.12. From this repository:
 
-## macOS Desktop
-
-```bash
-./run-desktop.sh
+```sh
+python -m pip install .
+# Development with the local service, CLI, and documentation tools:
+python -m pip install -e '.[server,cli,dev,docs]'
 ```
 
-Finder users can double-click `run-desktop.command`. The launcher uses the `bioafm-py310` Conda environment by default; override it with `CONDA_ENV` or `MECHSCAPE_PYTHON`.
+```python
+from mechscape import Project, Pipeline
 
-To create an unpacked macOS application bundle:
-
-```bash
-cd mechscape-web
-npm install
-npm run desktop:pack
+with Project.open("samples/Kidney") as project:
+    print(project.summary)
+    print(project.query(limit=100)["total"])
 ```
 
-The application is written to `mechscape-web/dist/mac-arm64/MechScape.app`. Distribution signing and notarization require an Apple Developer ID certificate supplied through the standard electron-builder environment variables.
+Projects open read-only by default. Use `mode="r+"` to import data or save results.
+Build pipelines from registered operation IDs; explicitly register trusted Python
+functions for custom analysis. Saved recipes and snapshots never carry code.
 
-## Browser Development
+Run the complete synthetic example with `python examples/sdk_workflow.py`.
+See [SDK tutorial](docs/tutorials/sdk-workflow.md),
+[custom analysis](docs/tutorials/custom-analysis.md), and
+[architecture](docs/explanation/architecture.md).
 
-```bash
-./run-dev.sh
+## Desktop development and packaging
+
+```sh
+mechscape serve
+# In another terminal:
+cd apps/desktop
+npm ci
+npm run desktop:dev
 ```
 
-This starts the FastAPI service and Vite renderer separately. Windows equivalents are provided as `run-dev.bat`, `run-server.bat`, and `run-web.bat`.
+The desktop launcher can start its own sidecar. Set `MECHSCAPE_PYTHON` to choose
+an installed development interpreter. For browser-only development use `npm run dev`
+with the service started separately.
 
-## Documentation
+Build the renderer with `npm run build`, then from the repository root:
 
-Full documentation is available at [Read the Docs](https://mechscape-docs.readthedocs.io/).
-
-## Project Layout
-
-```
-mechscape/                 # Python scientific engine and FastAPI sidecar
-mechscape-web/             # React renderer and Electron shell
-packaging/                 # PyInstaller sidecar entry and build script
-tools/                     # JPK/BioAFM readers and processing utilities
-run-desktop.sh             # macOS local desktop launcher
-run-dev.sh                 # browser development launcher
+```sh
+python packaging/build_sidecar.py
+python packaging/build_desktop.py --dir
 ```
 
-## License
+Distribution signing and notarization require platform release credentials.
+The optional Napari integration is installed separately from `integrations/napari`.
 
-See LICENSE for details.
+## Verification and documentation
+
+```sh
+python -m pytest
+python tools/generate_contracts.py --check
+python tools/release_version.py --check
+python -m build --wheel
+python tools/verify_wheel.py
+python -m sphinx -W --keep-going -b html docs docs/_build/html
+```
+
+Python lives under `src/mechscape`, desktop features under `apps/desktop`, and
+shared scientific and contract tests under `tests`. Documentation includes
+runnable examples, API reference, workflow guides, and architecture decisions.
+Raw datasets and build/validation outputs are excluded from Git.

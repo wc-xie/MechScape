@@ -1,39 +1,53 @@
 [build-system]
-requires = ["setuptools>=45", "wheel"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "napari-mechscape"
-version = "2.0.0"
-description = "Spatial multi-omics integration and visualization for napari"
+name = "mechscape"
+dynamic = ["version"]
+description = "Shared scientific engine and Python SDK for spatial mechanomics and multimodal analysis"
 readme = "README.md"
+requires-python = ">=3.10,<3.13"
 license = {text = "MIT"}
-requires-python = ">=3.9"
-classifiers = [
-    "Framework :: napari",
-    "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-]
 dependencies = [
-    "napari>=0.4.19",
-    "npe2>=0.7.0",
-    "numpy",
-    "pandas",
-    "scipy",
-    "PyYAML>=6.0",
-    "Pillow",
-    "scikit-image",
-    "scikit-learn",
-    "qtpy",
+  "numpy>=1.24,<3", "pandas>=2,<3", "scipy>=1.11,<2",
+  "scikit-image>=0.22,<1", "scikit-learn>=1.3,<2", "SimpleITK>=2.3,<3",
+  "Pillow>=10", "matplotlib>=3.8,<4", "PyYAML>=6,<7", "pydantic>=2,<3",
+  "anndata>=0.10,<0.12", "spatialdata>=0.5,<0.6", "zarr>=2.15,<3",
+  "dask[array]>=2024.1", "xarray>=2024.1", "shapely>=2,<3", "geopandas>=0.14,<2",
+  "h5py>=3.10,<4", "tifffile>=2023.9", "imagecodecs>=2023.9", "joblib>=1.3,<2", "pyarrow>=14",
 ]
 
-[project.entry-points."napari.manifest"]
-napari-mechscape = "omics_io.napari:napari.yaml"
+[project.optional-dependencies]
+server = ["fastapi>=0.110,<1", "uvicorn[standard]>=0.29,<1", "websockets>=12"]
+cli = ["typer>=0.12,<1"]
+docs = ["sphinx>=7,<9", "myst-parser>=2,<5"]
+gpu = ["cupy-cuda12x; sys_platform == 'linux' or sys_platform == 'win32'"]
+dev = ["pytest>=8", "pytest-cov", "ruff", "mypy", "httpx", "build", "pyinstaller>=6.10"]
+
+[project.scripts]
+mechscape = "mechscape.cli:app"
+
+[tool.setuptools.dynamic]
+version = {attr = "mechscape._version.__version__"}
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["omics_io*", "util*"]
+where = ["src"]
+include = ["mechscape*"]
+exclude = ["*.example", "*.example.*", "*.examples", "*.examples.*", "*.tests", "*.__pycache__", "*.__pycache__.*"]
+
+[tool.setuptools]
+include-package-data = false
 
 [tool.setuptools.package-data]
-"omics_io.napari" = ["napari.yaml"]
+mechscape = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+markers = ["realdata: requires opt-in read-only real datasets"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

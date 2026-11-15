@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "napari-mechscape"
+version = "2.0.0"
+description = "Spatial multi-omics integration and visualization for napari"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+classifiers = [
+    "Framework :: napari",
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "mechscape>=0.2,<0.3",
+    "napari>=0.4.19",
+    "npe2>=0.7.0",
+    "numpy",
+    "pandas",
+    "scipy",
+    "PyYAML>=6.0",
+    "Pillow",
+    "scikit-image",
+    "scikit-learn",
+    "qtpy",
+]
+
+[project.entry-points."napari.manifest"]
+napari-mechscape = "omics_io.napari:napari.yaml"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["omics_io*", "util*"]
+
+[tool.setuptools.package-data]
+"omics_io.napari" = ["napari.yaml"]

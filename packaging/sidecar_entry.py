@@ -14,7 +14,7 @@ def main() -> None:
 
     # Import after freeze_support so PyInstaller multiprocessing children do not
     # recursively execute the complete server startup path.
-    from mechscape.server.app import run_server
+    from mechscape.api.app import run_server
 
     run_server(port=args.port, token=args.token)
 

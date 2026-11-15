@@ -1,11 +1,11 @@
 """
 Example: Basic Usage of BioAFM Image Merger Module
 
-This script demonstrates basic usage of the bioafm_image_merger module
+This script demonstrates basic usage of the mechscape._backends.bioafm_image_merger module
 to process AFM tiling data and generate merged images.
 """
 
-from bioafm_image_merger import process_tiling_folder
+from mechscape._backends.bioafm_image_merger import process_tiling_folder
 import matplotlib.pyplot as plt
 
 

@@ -4,7 +4,7 @@ BioAFM Tissue Image Merger - Main Script
 This script provides a command-line interface for processing BioAFM optical
 calibration data and merging tiling images.
 
-Now refactored to use the bioafm_image_merger module.
+Now refactored to use the mechscape._backends.bioafm_image_merger module.
 
 Author: Generated for Spatial Mechanical Mapping Research
 Date: 2025-10-28
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 
 # Import from the new module
-from bioafm_image_merger import (
+from mechscape._backends.bioafm_image_merger import (
     TissueImageMerger,
     ImageDownsampler,
     process_tiling_folder

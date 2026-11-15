@@ -81,3 +81,7 @@ coverage/
 .nox/
 venv/
 env/
+*.mscape.zarr.runtime/
+/site/
+/docs/_build/
+/src/*.egg-info/

@@ -1,7 +1,7 @@
 """
 Example: Integration with AFM Data Processing Scripts
 
-This example demonstrates how other scripts can use the bioafm_image_merger
+This example demonstrates how other scripts can use the mechscape._backends.bioafm_image_merger
 module to overlay AFM mechanical data on tissue images.
 """
 
@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image
 import json
 
-from bioafm_image_merger import (
+from mechscape._backends.bioafm_image_merger import (
     TissueImageMerger,
     ImageDownsampler,
     load_metadata
@@ -277,7 +277,7 @@ def example_simulated_afm_data():
         print(f"\nFound tiling folder: {tiling_folder.name}")
         print("Processing tiling data (this may take a few minutes)...")
         
-        from bioafm_image_merger import process_tiling_folder
+        from mechscape._backends.bioafm_image_merger import process_tiling_folder
         
         try:
             merger = process_tiling_folder(

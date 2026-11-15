@@ -89,9 +89,13 @@ def main() -> None:
             "--name",
             "mechscape-server",
             "--paths",
-            str(ROOT / "tools"),
+            str(ROOT / "src"),
             "--hidden-import",
-            "afm_microrheology",
+            "mechscape._backends.afm_microrheology",
+            # Figure exports choose SVG at runtime; the static import graph
+            # otherwise includes only the default raster backend.
+            "--hidden-import",
+            "matplotlib.backends.backend_svg",
             # imagecodecs imports compression backends lazily.  PyInstaller's
             # import graph otherwise keeps only ``_shared`` and linked SVS
             # JPEG tiles fail at runtime with a DelayedImportError.

@@ -1,0 +1,29 @@
+# Tested MechScape 0.2.0 direct desktop dependencies: macOS arm64, Python 3.10.19
+# Captured 2026-11-15; apply with pip -c when installing .[server] and PyInstaller.
+# Transitive resolution is left to pip; this is not a complete environment lock.
+anndata==0.11.4
+dask==2024.11.2
+fastapi==0.141.1
+geopandas==1.1.4
+h5py==3.15.1
+imagecodecs==2025.3.30
+joblib==1.5.3
+matplotlib==3.10.7
+numpy==1.26.4
+pandas==2.3.3
+pillow==12.0.0
+pyarrow==15.0.0
+pydantic==2.12.5
+pyinstaller==6.22.2
+pyyaml==6.0.3
+scikit-image==0.25.2
+scikit-learn==1.7.2
+scipy==1.15.3
+shapely==2.1.2
+simpleitk==2.5.6
+spatialdata==0.5.0
+tifffile==2025.5.10
+uvicorn==0.52.4
+websockets==16.1.1
+xarray==2025.6.1
+zarr==2.18.3

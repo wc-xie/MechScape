@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 import json
 
-from bioafm_image_merger import (
+from mechscape._backends.bioafm_image_merger import (
     TissueImageMerger,
     ImageDownsampler,
     load_downsampled_data,

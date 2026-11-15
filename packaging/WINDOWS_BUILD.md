@@ -5,13 +5,13 @@ it must be built by a **Windows** Python. On a Windows PC (recommended):
 
 ```bat
 :: Python 3.10/3.11 env with the server extras + PyInstaller
-pip install -e ".\mechscape[server]" pyinstaller imagecodecs tifffile scikit-learn
-cd mechscape-web
+pip install -e ".[server,cli]" pyinstaller imagecodecs tifffile scikit-learn
+cd apps/desktop
 npm ci
 npm run desktop:dist        :: builds renderer, sidecar, then NSIS installer + zip
 ```
 
-Outputs land in `mechscape-web/dist/`: `MechScape Setup <version>.exe` and
+Outputs land in `apps/desktop/dist/`: `MechScape Setup <version>.exe` and
 `MechScape-<version>-win.zip`.
 
 ## Building from Linux/macOS with Wine (how 0.1.7 was produced)
