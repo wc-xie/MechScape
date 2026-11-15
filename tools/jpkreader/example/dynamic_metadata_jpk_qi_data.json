@@ -1,0 +1,696 @@
+{
+  "format": "jpk-qi-data",
+  "extraction_type": "dynamic_hierarchical",
+  "file": {
+    "path": "../../example_data/c-d3-kj-2-qi-data-2025.10.21-14.15.41.946.jpk-qi-data",
+    "name": "c-d3-kj-2-qi-data-2025.10.21-14.15.41.946.jpk-qi-data",
+    "size_bytes": 15847070,
+    "type": "jpk-qi-data"
+  },
+  "common": {
+    "file": {
+      "path": "../../example_data/c-d3-kj-2-qi-data-2025.10.21-14.15.41.946.jpk-qi-data",
+      "name": "c-d3-kj-2-qi-data-2025.10.21-14.15.41.946.jpk-qi-data",
+      "size_bytes": 15847070,
+      "type": "jpk-qi-data"
+    },
+    "instrument_name": "JPK02673-H-24-00-0046",
+    "software_version": "8.1.53",
+    "feedback_mode": "contact",
+    "scan_size": {
+      "x": 0.00010000000000000026,
+      "y": 0.00010000000000000026,
+      "x_nm": 100000.00000000026,
+      "y_nm": 100000.00000000026
+    },
+    "grid_pixels": {
+      "x": 256,
+      "y": 256,
+      "total": 65536
+    },
+    "pixel_size": {
+      "x": 390.625000000001,
+      "y": 390.625000000001
+    },
+    "scan_times": {
+      "start": "2025-10-21 14\\:15\\:41.946 +0800",
+      "end": "2025-10-21 14\\:15\\:41.946 +0800"
+    },
+    "force_settings": {
+      "setpoint": 0.5186196770138534,
+      "extend": {
+        "duration": 0.06666666666666668,
+        "num_points": 2000,
+        "z_start": 2.0000000000000003e-06,
+        "z_end": 0.0,
+        "setpoint": 0.5186196770138534
+      },
+      "retract": {
+        "duration": 0.06666666666666668,
+        "num_points": 2000,
+        "z_start": 2.0000000000000003e-06,
+        "z_end": 0.0,
+        "setpoint": 0.13829858053702757
+      }
+    },
+    "curve_range": {
+      "min": 0,
+      "max": 255,
+      "total": 256
+    },
+    "stage_position": {
+      "x": -0.0055297720000000005,
+      "y": 0.007753161000000001,
+      "x_mm": -5.529772,
+      "y_mm": 7.753161
+    }
+  },
+  "experiment": {
+    "force_volume": true,
+    "total_curves": 256,
+    "file_type": "jpk-qi-data",
+    "height_channel_key": "measuredHeight"
+  },
+  "content": {
+    "jpk-data-file": "spm-quantitative-image-data-file",
+    "file-format-version": 2.0,
+    "file-format-features": "1c2010401801424841c3b",
+    "type": "quantitative-imaging-map",
+    "quantitative-imaging-map": {
+      "indexes": {
+        "type": "range",
+        "min": 0,
+        "max": 255
+      },
+      "scan-number": 1,
+      "description": {
+        "comment": null,
+        "name": null,
+        "probe": null,
+        "user-name": "jpkuser",
+        "instrument": "JPK02673-H-24-00-0046",
+        "source-software": "8.1.53",
+        "modification-software": null
+      },
+      "settings": {
+        "force-settings": {
+          "type": "simple-quantitative-imaging-settings",
+          "relative-setpoint": 0.5186196770138534,
+          "control-settings": {
+            "control-settings-type": "quantitative-imaging-control-settings",
+            "next-line-motion-time": 0.05,
+            "next-line-additional-delay": 0.01,
+            "max-retries-per-position": 5,
+            "max-bad-adjecent-pixels": 0,
+            "max-pixel-replays": 1,
+            "pixelwise-retract-if-required": true,
+            "no-data-extend-fraction": 0.2,
+            "overscan-delay-factor": 3.4,
+            "overscan-distance-factor": 0.383,
+            "line-clock": {
+              "active": false,
+              "name": "pulse-2"
+            },
+            "frame-clock": {
+              "active": false,
+              "name": "pulse-3"
+            },
+            "closed-loop": false,
+            "start-option": {
+              "type": "smooth-xyz-motion",
+              "additional-retract": 3e-09,
+              "start-time": 0.01,
+              "motion-time": 0.01
+            },
+            "pixel-clock": {
+              "active": false,
+              "name": "pixel-clock"
+            },
+            "ttl-outputs": {
+              "pins": {
+                "list": null
+              }
+            },
+            "baseline-adjust-settings": {
+              "enabled": true,
+              "interval": 1
+            },
+            "averager": {
+              "type": "instrumentdefault",
+              "value": null
+            }
+          },
+          "extend": {
+            "type": "z-extend-force",
+            "identifier": {
+              "type": "standard",
+              "name": "extend-spm"
+            },
+            "style": "extend",
+            "duration": 0.06666666666666668,
+            "num-points": 2000,
+            "z-start": 2.0000000000000003e-06,
+            "z-end": 0.0,
+            "setpoint": 0.5186196770138534
+          },
+          "retract": {
+            "type": "z-retract-height",
+            "identifier": {
+              "type": "standard",
+              "name": "retract-spm"
+            },
+            "style": "retract",
+            "duration": 0.06666666666666668,
+            "num-points": 2000,
+            "z-start": 2.0000000000000003e-06,
+            "z-end": 0.0,
+            "setpoint": 0.13829858053702757
+          },
+          "data-description": {
+            "comment": null,
+            "name": null,
+            "probe": null,
+            "user-name": "jpkuser",
+            "instrument": "JPK02673-H-24-00-0046",
+            "source-software": "8.1.53",
+            "modification-software": null
+          }
+        }
+      },
+      "position-pattern": {
+        "coordinates": {
+          "name": "undefined"
+        },
+        "type": "grid-position-pattern",
+        "numbering": "left-to-right",
+        "grid": {
+          "xcenter": -1.9531249999987007e-07,
+          "ycenter": 1.9531249999987007e-07,
+          "ulength": 0.00010000000000000026,
+          "vlength": 0.00010000000000000026,
+          "theta": 0.0,
+          "reflect": false,
+          "unit": {
+            "type": "metric-unit",
+            "unit": "m"
+          },
+          "ilength": 256,
+          "jlength": 256
+        }
+      },
+      "feedback-mode": {
+        "name": "contact"
+      },
+      "environment": {
+        "xy-scanner-position-map": {
+          "defined": true,
+          "xy-scanners": {
+            "active-xy-scanner": {
+              "name": "tip-scanner"
+            },
+            "position-index": 0,
+            "list": "tip-scanner"
+          },
+          "xy-scanner": {
+            "tip-scanner": {
+              "xy-scanner": {
+                "scanner": "tip",
+                "name": "tip-scanner",
+                "fancy-name": "Tip Scanner",
+                "description": "The internal tip scanner",
+                "coordinates": {
+                  "base": "tip-scanner-base",
+                  "moved": "tip-scanner-moved",
+                  "reference-candidates": "scanner-motor-moved world"
+                }
+              },
+              "xy-scanner-mode": {
+                "name": "hardwareFeedbackLowpass"
+              }
+            }
+          },
+          "coordinate-system-tree": {
+            "root": {
+              "identifier": {
+                "name": "world"
+              },
+              "parameters": {
+                "transform": {
+                  "scalex": 1.0,
+                  "scaley": 1.0,
+                  "shearx": 0.0,
+                  "sheary": 0.0,
+                  "translatex": 0.0,
+                  "translatey": 0.0
+                }
+              }
+            },
+            "coordinate-system-map": {
+              "nodes": "tip-z-scanner-base motor-stage-base surface scanner-motor-base tip-z-scanner-moved world scanner-motor-moved motor-stage-moved tip-scanner-base physical tip-scanner-moved tip-scanner-marker",
+              "tip-z-scanner-base": {
+                "identifier": {
+                  "name": "tip-z-scanner-base"
+                },
+                "reference-identifier": {
+                  "name": "tip-scanner-moved"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "motor-stage-base": {
+                "identifier": {
+                  "name": "motor-stage-base"
+                },
+                "reference-identifier": {
+                  "name": "world"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "surface": {
+                "identifier": {
+                  "name": "surface"
+                },
+                "reference-identifier": {
+                  "name": "motor-stage-moved"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "scanner-motor-base": {
+                "identifier": {
+                  "name": "scanner-motor-base"
+                },
+                "reference-identifier": {
+                  "name": "world"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "tip-z-scanner-moved": {
+                "identifier": {
+                  "name": "tip-z-scanner-moved"
+                },
+                "reference-identifier": {
+                  "name": "tip-z-scanner-base"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "world": {
+                "identifier": {
+                  "name": "world"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "scanner-motor-moved": {
+                "identifier": {
+                  "name": "scanner-motor-moved"
+                },
+                "reference-identifier": {
+                  "name": "scanner-motor-base"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "motor-stage-moved": {
+                "identifier": {
+                  "name": "motor-stage-moved"
+                },
+                "reference-identifier": {
+                  "name": "motor-stage-base"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": -0.0055297720000000005,
+                    "translatey": 0.007753161000000001
+                  }
+                }
+              },
+              "tip-scanner-base": {
+                "identifier": {
+                  "name": "tip-scanner-base"
+                },
+                "reference-identifier": {
+                  "name": "scanner-motor-moved"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "physical": {
+                "identifier": {
+                  "name": "physical"
+                },
+                "reference-identifier": {
+                  "name": "world"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              },
+              "tip-scanner-moved": {
+                "identifier": {
+                  "name": "tip-scanner-moved"
+                },
+                "reference-identifier": {
+                  "name": "tip-scanner-base"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": -4.999999939863428e-05,
+                    "translatey": -4.960937608220215e-05
+                  }
+                }
+              },
+              "tip-scanner-marker": {
+                "identifier": {
+                  "name": "tip-scanner-marker"
+                },
+                "reference-identifier": {
+                  "name": "tip-z-scanner-moved"
+                },
+                "parameters": {
+                  "transform": {
+                    "scalex": 1.0,
+                    "scaley": 1.0,
+                    "shearx": 0.0,
+                    "sheary": 0.0,
+                    "translatex": 0.0,
+                    "translatey": 0.0
+                  }
+                }
+              }
+            },
+            "parent-children-map": {
+              "parents": "world tip-z-scanner-base scanner-motor-moved motor-stage-moved motor-stage-base scanner-motor-base tip-scanner-base tip-z-scanner-moved tip-scanner-moved",
+              "world": "motor-stage-base physical scanner-motor-base",
+              "tip-z-scanner-base": "tip-z-scanner-moved",
+              "scanner-motor-moved": "tip-scanner-base",
+              "motor-stage-moved": "surface",
+              "motor-stage-base": "motor-stage-moved",
+              "scanner-motor-base": "scanner-motor-moved",
+              "tip-scanner-base": "tip-scanner-moved",
+              "tip-z-scanner-moved": "tip-scanner-marker",
+              "tip-scanner-moved": "tip-z-scanner-base"
+            }
+          }
+        },
+        "cantilever-calibration-info": {
+          "defined": true,
+          "cantilever-id": "dnp-c",
+          "cantilever-name": "DNP-C",
+          "geometry": "triangular",
+          "tip-radius": 2e-08,
+          "tip-half-angle": 17.5,
+          "calibration-environment": "Water",
+          "sensitivity": "27.4794 nm/V",
+          "spring-constant": "210.506 mN/m",
+          "amplitude": "18.44 \\u00B5V/\\u221AHz",
+          "frequency": "15.07 kHz",
+          "qFactor": 2.629
+        },
+        "modifications": {
+          "modified": false
+        },
+        "z-scanner-map": {
+          "z-scanner": {
+            "internal-z-scanner": {
+              "z-scanner-environment": {
+                "z-scanner": {
+                  "coordinates": {
+                    "base": "tip-z-scanner-base",
+                    "moved": "tip-z-scanner-moved",
+                    "reference-candidates": "tip-scanner-moved tip-scanner-base scanner-motor-moved world"
+                  },
+                  "position-channel": "head-height",
+                  "description": "15\\u00B5m internal Z Scanner",
+                  "measured-position": "capacitiveSensorHeight",
+                  "name": "internal-z-scanner",
+                  "error-channel": "error",
+                  "fancy-name": "Head Internal"
+                },
+                "last-known-position": {
+                  "position": 1.4999994467943906e-05,
+                  "measured-position": 2.1414872552079997e-06
+                },
+                "type": "internal",
+                "z-range": {
+                  "range": {
+                    "max": 1.5e-05,
+                    "min": 0.0
+                  },
+                  "fancyname": "15 \\u00B5m (max range)"
+                }
+              }
+            },
+            "SP-90-23-0094": {
+              "z-scanner-environment": {
+                "z-range": {
+                  "fancyname": "0.85 \\u00B5m",
+                  "range": {
+                    "min": 0.0,
+                    "max": 8.5e-07
+                  }
+                },
+                "z-scanner": {
+                  "measured-position": "capacitiveSensor5",
+                  "name": "SP-90-23-0094",
+                  "error-channel": "error",
+                  "coordinates": {
+                    "base": "undefined-base",
+                    "reference-candidates": "undefined",
+                    "moved": "undefined-moved"
+                  },
+                  "fancy-name": "Fast SP-90-23-0094",
+                  "position-channel": "fast-scanner-height",
+                  "description": "Fast SP-90-23-0094"
+                },
+                "last-known-position": {
+                  "position": 0.015798246735819015,
+                  "measured-position": 0.0
+                },
+                "type": "external"
+              }
+            }
+          },
+          "z-scanners": {
+            "active-z-scanner": {
+              "name": "internal-z-scanner"
+            },
+            "list": "SP-90-23-0094 internal-z-scanner"
+          },
+          "z-motors": {
+            "position": 0.00042362240075614324
+          }
+        },
+        "feedback-mode": {
+          "adjust-baseline-feedback-settings": {
+            "enabled": true,
+            "baseline": -0.7595746012190986,
+            "type": "adjust-per-motion"
+          },
+          "approach-feedback-settings": {
+            "type": "constant-velocity",
+            "delay-after-motor-motion": 0.08,
+            "channel": {
+              "fancy-name": "Vertical Deflection",
+              "name": "vDeflection",
+              "type": "channel"
+            },
+            "velocity": 1.5e-05
+          },
+          "type": "contact-feedback-settings",
+          "setpoint-feedback-settings": {
+            "feedback-channel": {
+              "fancy-name": "Vertical Deflection",
+              "name": "vDeflection",
+              "type": "channel"
+            },
+            "inverted-sense": false,
+            "relative-setpoint": 1.0372393540277065,
+            "i-gain": 5.0,
+            "setpoint-slot": "volts",
+            "p-gain": 0.001
+          },
+          "name": "contact"
+        },
+        "metadata": {
+          "jpkspm": {
+            "instrument": {
+              "_value": "JPK02673-H-24-00-0046",
+              "controller": {
+                "board": {
+                  "fpga": {
+                    "type": "FPG2"
+                  }
+                },
+                "boards": {
+                  "list": "nw3c ntc adc expansion-slot psc sps cpu fpga hsao hva dac sam cap"
+                },
+                "_value": "vtc2"
+              },
+              "family": "spm",
+              "type": "spm"
+            },
+            "head": {
+              "hardware-version": 2,
+              "firmware": {
+                "version": {
+                  "major": 1,
+                  "minor": 0
+                }
+              },
+              "classname": "HeadNWV",
+              "model": 13,
+              "fancy-serial-number": "H-24-00-0046",
+              "serial-number": "0x081f",
+              "fancyname": "NanoWizard V Head (b)"
+            },
+            "configversion": "8.1.2",
+            "version": "8.1.53"
+          },
+          "java": {
+            "home": "/usr/lib/jvm/jpk-java-17-openjdk/jre",
+            "runtime": {
+              "version": "17.0.3-beta+5-202203301151",
+              "name": "OpenJDK Runtime Environment"
+            },
+            "version": "17.0.3-beta",
+            "vm": {
+              "version": "17.0.3-beta+5-202203301151",
+              "name": "OpenJDK 64-Bit Server VM"
+            }
+          },
+          "com": {
+            "jpk": {
+              "app": {
+                "context": "RELEASE"
+              },
+              "os": {
+                "version": "Ubuntu 18.04.6 LTS"
+              }
+            }
+          },
+          "APP": "SPM",
+          "user": {
+            "home": "/home/jpkuser",
+            "language": "en",
+            "name": "jpkuser",
+            "dir": "/home/jpkuser",
+            "country": "US",
+            "timezone": "Asia/Shanghai"
+          },
+          "hostname": "JPK02673",
+          "VERSION": "8.1.53",
+          "CONFIGURATION_NAME": "JPK02673-H-24-00-0046-SM-01-0162",
+          "HEAD_SERIAL": "H-24-00-0046",
+          "jpk": {
+            "extensions": {
+              "loaded": {
+                "list": "conductive-module direct-overlay direct-tiling experiment-control experiment-planner force-ramp-segments high-resolution-imaging high-resolution-imaging-base hybrid-stage kelvin-probe-microscopy location-world modulation-segments motion-controller motorstage2 nw5-auto-align peak-force-qi peak-force-tapping photon-counting pumpcontrol quantitative-imaging-advanced quantitative-imaging-simple ramp-designer ramp-designer-xy scripting ttl-io usb-joystick-control voltage-ramp"
+              }
+            },
+            "instrument": {
+              "in-house": "UNKNOWN"
+            }
+          },
+          "os": {
+            "arch": "amd64",
+            "version": "5.4.0-150-generic",
+            "name": "Linux"
+          },
+          "CONFIG_VERSION": "8.1.2",
+          "CONTROLLER": "C-26-01-0035",
+          "INSTALL": "/opt/jpkspm-8.1.53-1",
+          "INSTRUMENT_NAME": "JPK02673"
+        },
+        "experiment-mode": {
+          "name": "contact_quantitative-imaging"
+        }
+      },
+      "scanner": 0,
+      "start-time": "2025-10-21 14\\:15\\:41.946 +0800",
+      "end-time": "2025-10-21 14\\:15\\:41.946 +0800"
+    }
+  }
+}

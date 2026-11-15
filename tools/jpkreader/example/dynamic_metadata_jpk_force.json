@@ -1,0 +1,226 @@
+{
+  "format": "jpk-force",
+  "extraction_type": "dynamic_hierarchical",
+  "file": {
+    "path": "../../example_data/force-save-2025.10.21-16.36.51.969.jpk-force",
+    "name": "force-save-2025.10.21-16.36.51.969.jpk-force",
+    "size_bytes": 441014,
+    "type": "jpk-force"
+  },
+  "common": {
+    "file": {
+      "path": "../../example_data/force-save-2025.10.21-16.36.51.969.jpk-force",
+      "name": "force-save-2025.10.21-16.36.51.969.jpk-force",
+      "size_bytes": 441014,
+      "type": "jpk-force"
+    },
+    "instrument_name": "JPK02673-H-24-00-0046",
+    "software_version": "8.1.53",
+    "feedback_mode": "Unknown",
+    "scan_size": {
+      "x": null,
+      "y": null,
+      "x_nm": null,
+      "y_nm": null
+    },
+    "grid_pixels": {
+      "x": null,
+      "y": null,
+      "total": null
+    },
+    "pixel_size": {
+      "x": null,
+      "y": null
+    },
+    "scan_times": {
+      "start": null,
+      "end": null
+    },
+    "force_settings": {
+      "setpoint": null,
+      "extend": {
+        "duration": null,
+        "num_points": null,
+        "z_start": null,
+        "z_end": null,
+        "setpoint": null
+      },
+      "retract": {
+        "duration": null,
+        "num_points": null,
+        "z_start": null,
+        "z_end": null,
+        "setpoint": null
+      }
+    },
+    "curve_range": {
+      "min": null,
+      "max": null,
+      "total": null
+    },
+    "stage_position": {
+      "x": null,
+      "y": null
+    }
+  },
+  "experiment": {
+    "force_volume": false,
+    "total_curves": 0,
+    "file_type": "jpk-force",
+    "height_channel_key": "measuredHeight"
+  },
+  "content": {
+    "jpk-data-file": "spm-forcefile",
+    "file-format-version": 2.0,
+    "file-format-features": 100000400000204000013,
+    "type": "force-scan-series",
+    "force-scan-series": {
+      "force-segments": {
+        "count": 4
+      },
+      "header": {
+        "type": "xy-position-force-scan-series-header",
+        "position": {
+          "x": 7.028377344367193e-13,
+          "y": -1.6428034944220883e-13
+        },
+        "position-index": 0,
+        "force-settings": {
+          "type": "segmented-force-settings",
+          "global-settings": {
+            "control-settings-type": "segment-control-settings",
+            "end-option": {
+              "type": "Default"
+            },
+            "closed-loop": true,
+            "start-option": {
+              "type": "continue"
+            },
+            "pixel-clock": {
+              "active": false,
+              "name": null
+            },
+            "ttl-outputs": {
+              "pins": {
+                "list": null
+              }
+            },
+            "pause-before-first": {
+              "type": "constant-height-pause",
+              "identifier": {
+                "type": "standard",
+                "name": "pause-spm"
+              },
+              "style": "pause",
+              "duration": 0.0,
+              "num-points": 0,
+              "pause-option": {
+                "type": "constant-height"
+              },
+              "height-limit": null
+            },
+            "force-baseline-adjust-settings": {
+              "enabled": true,
+              "interval": 1,
+              "beginOfLine": true,
+              "deadtimeBeforeSamples": 100,
+              "averageSamples": 100
+            }
+          },
+          "segments": {
+            "size": 4
+          },
+          "segment": {
+            "0": {
+              "type": "z-extend-force",
+              "identifier": {
+                "type": "standard",
+                "name": "extend-spm"
+              },
+              "style": "extend",
+              "duration": 0.5,
+              "num-points": 1024,
+              "z-start": 1e-06,
+              "z-end": 0.0,
+              "setpoint": 0.49999999999999983
+            },
+            "1": {
+              "type": "constant-height-pause",
+              "identifier": {
+                "type": "standard",
+                "name": "pause-spm"
+              },
+              "style": "pause",
+              "duration": 0.5,
+              "num-points": 1024,
+              "pause-option": {
+                "type": "constant-height"
+              },
+              "height-limit": null
+            },
+            "2": {
+              "z-scanner": {
+                "name": "internal-z-scanner",
+                "fancy-name": "Head Internal",
+                "description": "15\\u00B5m internal Z Scanner",
+                "coordinates": {
+                  "base": "tip-z-scanner-base",
+                  "moved": "tip-z-scanner-moved",
+                  "reference-candidates": "tip-scanner-moved tip-scanner-base scanner-motor-moved world"
+                },
+                "position-channel": "head-height",
+                "measured-position": "capacitiveSensorHeight",
+                "error-channel": "error"
+              },
+              "type": "sine-z-modulation-segment-settings",
+              "identifier": {
+                "type": "default-object-name",
+                "name": "sine-z-modulation-segment-settings",
+                "fancy-name": "Modulation"
+              },
+              "style": "modulation",
+              "duration": 20.0,
+              "num-points": 40960,
+              "axis-direction": "ZPOS",
+              "frequency": 1.0,
+              "amplitude": 2e-09,
+              "start-phase": 0.0,
+              "max-samples": 256
+            },
+            "3": {
+              "type": "z-retract-height",
+              "identifier": {
+                "type": "standard",
+                "name": "retract-spm"
+              },
+              "style": "retract",
+              "duration": 1.0,
+              "num-points": 2048,
+              "z-start": 2e-06,
+              "z-end": 0.0,
+              "setpoint": null
+            }
+          },
+          "data-description": {
+            "comment": null,
+            "name": null,
+            "probe": null,
+            "user-name": null,
+            "instrument": null,
+            "source-software": null,
+            "modification-software": null
+          }
+        }
+      },
+      "description": {
+        "comment": null,
+        "name": null,
+        "probe": null,
+        "user-name": "jpkuser",
+        "instrument": "JPK02673-H-24-00-0046",
+        "source-software": "8.1.53",
+        "modification-software": null
+      }
+    }
+  }
+}

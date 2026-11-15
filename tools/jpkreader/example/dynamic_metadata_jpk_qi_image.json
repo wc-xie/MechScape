@@ -1,0 +1,16 @@
+{
+  "format": "jpk-qi-image",
+  "extraction_type": "dynamic_hierarchical",
+  "file": {
+    "path": "../../example_data/c-d3-kj-2qi-fit-2025.10.21-14.15.41.946.jpk-qi-image",
+    "name": "c-d3-kj-2qi-fit-2025.10.21-14.15.41.946.jpk-qi-image",
+    "type": "jpk-qi-image",
+    "size_bytes": 1373392
+  },
+  "common": {},
+  "experiment": {
+    "force_volume": false,
+    "total_curves": 0
+  },
+  "content": {}
+}

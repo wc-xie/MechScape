@@ -1,0 +1,61 @@
+name: napari-mechscape
+display_name: MechScape Spatial Multi-Omics
+schema_version: "0.2.1"
+
+contributions:
+  commands:
+    - id: napari-mechscape.read_omics_yaml
+      title: Read OmicsLayer YAML
+      python_name: omics_io.napari._reader:napari_get_reader
+
+    - id: napari-mechscape.write_omics_yaml
+      title: Write OmicsLayer YAML
+      python_name: omics_io.napari._writer:_writer_function
+
+    - id: napari-mechscape.layer_manager_widget
+      title: OmicsLayer Manager
+      python_name: omics_io.napari._widget:make_layer_manager_widget
+
+    - id: napari-mechscape.contour_widget
+      title: Contour ICP Registration
+      python_name: omics_io.napari._widget:make_contour_widget
+
+    - id: napari-mechscape.niche_labeling_widget
+      title: Niche Labeling
+      python_name: omics_io.napari._widget:make_niche_labeling_widget
+
+    - id: napari-mechscape.project_widget
+      title: MechScape Project
+      python_name: omics_io.napari._widget:make_project_widget
+
+  readers:
+    - command: napari-mechscape.read_omics_yaml
+      accepts_directories: false
+      filename_patterns:
+        - "*.yaml"
+        - "*.yml"
+
+  writers:
+    - command: napari-mechscape.write_omics_yaml
+      layer_types:
+        - "image*"
+        - "points*"
+      filename_extensions:
+        - ".yaml"
+
+  widgets:
+    - command: napari-mechscape.layer_manager_widget
+      display_name: OmicsLayer Manager
+      autogenerate: false
+
+    - command: napari-mechscape.contour_widget
+      display_name: Contour ICP Registration
+      autogenerate: false
+
+    - command: napari-mechscape.niche_labeling_widget
+      display_name: Niche Labeling
+      autogenerate: false
+
+    - command: napari-mechscape.project_widget
+      display_name: MechScape Project
+      autogenerate: false

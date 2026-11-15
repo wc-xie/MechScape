@@ -1,0 +1,83 @@
+# --- mechscape preprocess package ---
+*.mscape.zarr/
+*.mscape.zarr.zip
+*.mscape/
+*.mscape.qc/
+mechscape/*.egg-info/
+mechscape-web/node_modules/
+mechscape-web/dist/
+
+# stray / nested environments (see architecture_redesign/ARCHITECTURE.md §6)
+.venv/
+.venv-mechscape*/
+mechscape/bin/
+mechscape/lib/
+mechscape/pyvenv.cfg
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# macOS AppleDouble litter
+._*
+.DS_Store
+
+# data & scratch
+omics_data/**/*.mscape.zarr/
+*.backup_*.yaml
+
+# Local datasets, archived environments, and generated validation outputs
+/omics_data/
+/_deprecated/
+/_validation/
+
+# Packaged applications and scientific worker builds
+/dist*/
+build/
+dist/
+node_modules/
+*.egg-info/
+*.app/
+*.dmg
+*.exe
+*.msi
+*.tsbuildinfo
+vite.config.*.timestamp-*.mjs
+
+# Editable projects, portable snapshots, and generated scientific stores
+*.mscape-project/
+*.mscape
+
+# Local agent/editor state and credentials
+/.claude/
+/.codex/
+/.agents/
+/.aws/
+/.vscode/
+.env
+.env.*
+!.env.example
+!.env.template
+*.local
+*.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime, test, and notebook caches
+*.log
+*.pid
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+.ipynb_checkpoints/
+.cache/
+.tox/
+.nox/
+venv/
+env/
