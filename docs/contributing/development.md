@@ -20,9 +20,12 @@ Validate with `npm run build` and `node --test tests/*.test.cjs`. Build the SDK
 with `python -m build --wheel`, then a platform-local sidecar using
 `python packaging/build_sidecar.py` and desktop using
 `python packaging/build_desktop.py --dir`.
-For the locally tested macOS Apple Silicon/Python 3.10 packaging environment,
+For the validated macOS Apple Silicon/Python 3.10 CPU environment,
 apply `-c packaging/constraints/macos-arm64-py310.txt` when installing build
-dependencies. Capture a platform's validated runtime before updating its
+dependencies. This lock uses NumPy 2 and a compatible Arrow binary. Packaged
+artifacts record the exact runtime they were built with separately; the local
+legacy build environment also passes the scientific suite. Capture a platform's
+validated runtime before updating its
 constraints; Windows and Linux releases still need their own completed runs.
 
 Build documentation with `python -m sphinx -W --keep-going -b html docs docs/_build/html`
