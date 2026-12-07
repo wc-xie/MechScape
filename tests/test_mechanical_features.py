@@ -1,6 +1,7 @@
 """Parameter publication preserves scientific values, lineage, and eligibility."""
 
 import json
+import os
 from types import SimpleNamespace
 
 import numpy as np
@@ -123,9 +124,13 @@ def test_corrupt_feature_metadata_is_rejected(tmp_path):
     store = fixture_store(tmp_path)
     record = publish_set(store, RUN)
     path = store.path / "preprocessing/features" / record["id"] / "set.json"
+    timestamp_ns = path.stat().st_mtime_ns // 2_000_000_000 * 2_000_000_000
+    os.utime(path, ns=(timestamp_ns, timestamp_ns))
+    load_set(store)
     metadata = json.loads(path.read_text())
     metadata["features"][0]["unit"] = "wrong"
     atomic_json(path, metadata)
+    os.utime(path, ns=(timestamp_ns, timestamp_ns))
     with pytest.raises(ValueError, match="hash is corrupt"):
         load_set(store)
 

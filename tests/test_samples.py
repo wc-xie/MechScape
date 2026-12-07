@@ -1,5 +1,6 @@
 """Sample identity, portable source references, and import isolation."""
 
+import errno
 import shutil
 from pathlib import Path
 
@@ -113,7 +114,8 @@ def test_missing_indexed_manifest_recovers_browsing_binding_and_rescan(tmp_path,
     untouched_index = index_path.read_bytes()
     recovered = catalog(root)
     assert len(recovered["samples"]) == len(before["samples"])
-    assert any("missing sample manifest" in warning and "By-Tissue/Lung/sample.yaml" in warning
+    missing_manifest = str(root / "By-Tissue/Lung/sample.yaml")
+    assert any("missing sample manifest" in warning and missing_manifest in warning
                for warning in recovered["warnings"])
     assert index_path.read_bytes() == untouched_index  # Browsing must not repair on disk.
     sample = next(item for item in recovered["samples"] if item["id"] == row["id"])
@@ -208,13 +210,16 @@ def test_relocation_and_offline_sources(tmp_path):
     assert catalog(target)["samples"][0]["acquisitions"][0]["available"] is False
 
 
-@pytest.mark.parametrize("path", ["../outside", "/absolute", "C:\\outside", "a/../../outside"])
+@pytest.mark.parametrize("path", [
+    "../outside", "/absolute", "C:\\outside", "C:/outside", "C:outside",
+    "//server/share", "a/../../outside",
+])
 def test_escaped_references_rejected(path):
     with pytest.raises(ValueError, match="relative"):
         AcquisitionSource(id="a" * 16, name="source", modality="mechanomics", path=path)
 
 
-def test_symlinks_and_wrong_acquisition_binding_rejected(tmp_path):
+def test_wrong_acquisition_binding_rejected(tmp_path):
     root = tree(tmp_path)
     write_catalog(root)
     row = next(item for item in catalog(root)["samples"] if item["name"] == "c-d3-kj-2")
@@ -225,11 +230,24 @@ def test_symlinks_and_wrong_acquisition_binding_rejected(tmp_path):
         bind_sample(row["manifest_path"], afm["id"], root)
     with pytest.raises(ValueError, match="mechanomics"):
         bind_sample(row["manifest_path"], row["acquisitions"][1]["id"])
+
+
+def test_symlink_sources_cannot_escape_dataset_root(tmp_path):
+    root = tree(tmp_path)
+    write_catalog(root)
+    row = next(item for item in catalog(root)["samples"] if item["name"] == "c-d3-kj-2")
+    afm = row["acquisitions"][0]
     source = Path(afm["source_path"])
     source.rmdir()
     outside = tmp_path / "outside"
     outside.mkdir()
-    source.symlink_to(outside, target_is_directory=True)
+    try:
+        source.symlink_to(outside, target_is_directory=True)
+    except OSError as error:
+        unavailable = error.errno in {errno.EPERM, errno.EACCES, errno.ENOSYS, errno.EOPNOTSUPP}
+        if unavailable or getattr(error, "winerror", None) in {1, 50, 1314}:
+            pytest.skip("The test filesystem does not permit directory symlinks")
+        raise
     with pytest.raises(ValueError, match="symlink"):
         load_sample(row["manifest_path"])
 

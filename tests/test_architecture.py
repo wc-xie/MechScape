@@ -40,7 +40,7 @@ def test_dependency_direction(folder, forbidden):
     for file in (SOURCE / folder).rglob("*.py"):
         if file.name.startswith("._"):
             continue
-        tree = ast.parse(file.read_text())
+        tree = ast.parse(file.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             names = (
                 [node.module]
@@ -70,4 +70,4 @@ def test_no_runtime_import_path_mutation():
         and not any(part in {"example", "examples", "__pycache__"} for part in p.parts)
     ]
     for file in files:
-        assert "sys.path.insert(" not in file.read_text(), str(file)
+        assert "sys.path.insert(" not in file.read_text(encoding="utf-8"), str(file)

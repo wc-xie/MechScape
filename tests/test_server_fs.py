@@ -28,7 +28,7 @@ def test_fs_roots(client, tmp_path, monkeypatch):
     r = client.get("/fs/roots").json()
     assert any(x["name"] == "Home" for x in r["roots"])
     data_root = next(x for x in r["roots"] if x["name"] == "MechScape data")
-    assert data_root["path"] == str(dataset)
+    assert data_root["path"] == dataset.as_posix()
     assert r["roots"][0] == data_root
 
 

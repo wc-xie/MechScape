@@ -314,11 +314,10 @@ def publish_set(store, run_id, *, name="", feature_ids=None, expected_revision=N
 
 
 @lru_cache(maxsize=12)
-def _load_payload(path, modified, size, manifest_modified, index_modified):
+def _load_payload(path, modified, size, manifest_payload, index_payload):
     import zarr
-    directory = Path(path).parent
-    record = MechanicalFeatureSet.model_validate_json((directory / "set.json").read_text()).model_dump()
-    index = json.loads((directory / "index.json").read_text())
+    record = MechanicalFeatureSet.model_validate_json(manifest_payload).model_dump()
+    index = json.loads(index_payload)
     if hashlib.sha256(Path(path).read_bytes()).hexdigest() != index["payload_hash"]:
         raise ValueError("Parameter payload is corrupt")
     expected_hash = _hash({"manifest": {key: value for key, value in record.items() if key not in {"content_hash", "created_at", "name", "id"}},
@@ -340,8 +339,10 @@ def load_set(store, set_id=None):
         return None
     path = _root(store) / _checked_id(set_id) / "values.zarr.zip"
     stat = path.stat()
+    # Metadata is small; key the cached arrays by its contents. Coarse filesystem
+    # timestamps can stay unchanged when an atomic replacement edits a manifest.
     return _load_payload(str(path), stat.st_mtime_ns, stat.st_size,
-                         (path.parent / "set.json").stat().st_mtime_ns, (path.parent / "index.json").stat().st_mtime_ns)
+                         (path.parent / "set.json").read_bytes(), (path.parent / "index.json").read_bytes())
 
 
 def parameter_table(store, set_id=None):

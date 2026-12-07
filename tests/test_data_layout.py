@@ -66,4 +66,4 @@ def test_folder_picker_survives_unavailable_working_directory(tmp_path, monkeypa
     monkeypatch.setattr(Path, "cwd", classmethod(unavailable))
     assert find_dataset_root() is None
     assert find_sample_root() == root.resolve()
-    assert fs_roots()["roots"][0]["path"] == str(root.resolve())
+    assert fs_roots()["roots"][0]["path"] == root.resolve().as_posix()

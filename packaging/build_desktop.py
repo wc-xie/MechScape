@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import uuid
+import zipfile
 from pathlib import Path
 
 
@@ -40,7 +41,12 @@ def _copy_plain_file(source: str, destination: str) -> str:
     """Copy data and POSIX mode only, deliberately omitting extended attributes."""
     shutil.copyfile(source, destination)
     mode = stat.S_IMODE(os.stat(source, follow_symlinks=False).st_mode)
-    os.chmod(destination, mode, follow_symlinks=False)
+    # Windows Python before 3.13 does not implement follow_symlinks for chmod.
+    # copytree handles symlinks separately; this destination is a regular file.
+    if os.name == "nt":
+        os.chmod(destination, mode)
+    else:
+        os.chmod(destination, mode, follow_symlinks=False)
     return destination
 
 
@@ -128,12 +134,49 @@ def _publish(staging: Path) -> None:
             _remove_entry(backup)
 
 
+def _stage_electron_distribution(source: Path, destination: Path) -> None:
+    """Stage an extracted Electron distribution or an official ZIP archive."""
+    if source.is_file() and zipfile.is_zipfile(source):
+        destination.mkdir(parents=True)
+        if sys.platform == "darwin":
+            # ditto preserves the framework symlinks in macOS Electron ZIPs.
+            subprocess.run(
+                ["/usr/bin/ditto", "-x", "-k", str(source), str(destination)],
+                check=True,
+            )
+        else:
+            with zipfile.ZipFile(source) as archive:
+                archive.extractall(destination)
+    elif source.is_dir():
+        if sys.platform == "darwin":
+            # DirEntry.is_symlink() is unreliable for framework links exposed
+            # through some SMB servers. macOS cp preserves those links.
+            subprocess.run(
+                ["cp", "-R", str(source), str(destination)],
+                env={**os.environ, "COPYFILE_DISABLE": "1"},
+                check=True,
+            )
+        else:
+            _copy_entry(source, destination)
+    else:
+        raise SystemExit(f"Electron distribution is missing or is not a ZIP: {source}")
+    _remove_metadata(destination)
+
+
+def _builder_command() -> list[str]:
+    # Invoke the JavaScript entry point directly. A Windows .cmd shim requires
+    # shell parsing, which breaks argument handling for paths containing spaces.
+    entrypoint = WEB_ROOT / "node_modules" / "electron-builder" / "cli.js"
+    if not entrypoint.is_file():
+        raise SystemExit("electron-builder is missing; run npm ci in apps/desktop")
+    node = shutil.which("node")
+    if node is None:
+        raise SystemExit("Node.js is missing; install Node.js and add it to PATH")
+    return [node, str(entrypoint)]
+
+
 def main() -> None:
-    executable = WEB_ROOT / "node_modules" / ".bin" / (
-        "electron-builder.cmd" if os.name == "nt" else "electron-builder"
-    )
-    if not executable.exists():
-        raise SystemExit("electron-builder is missing; run npm install in mechscape-web")
+    builder_command = _builder_command()
 
     with tempfile.TemporaryDirectory(prefix="mechscape-electron-builder-") as staging_name:
         staging_root = Path(staging_name)
@@ -180,24 +223,9 @@ def main() -> None:
             )
             if candidates:
                 archive = candidates[-1]
-        if archive is not None:
-            staged_electron_dist.mkdir()
-            subprocess.run(
-                ["/usr/bin/ditto", "-x", "-k", str(archive), str(staged_electron_dist)],
-                check=True,
-            )
-        else:
-            # ``DirEntry.is_symlink()`` is unreliable for framework links
-            # exposed through some SMB servers. macOS ``cp -R`` preserves
-            # those links when no local archive is available.
-            subprocess.run(
-                ["cp", "-R", str(electron_dist_source), str(staged_electron_dist)],
-                env={**os.environ, "COPYFILE_DISABLE": "1"},
-                check=True,
-            )
-        _remove_metadata(staged_electron_dist)
+        _stage_electron_distribution(archive or electron_dist_source, staged_electron_dist)
         command = [
-            str(executable),
+            *builder_command,
             *sys.argv[1:],
             f"--projectDir={staged_web}",
             f"--config.directories.output={staging}",

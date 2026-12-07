@@ -1,5 +1,6 @@
 """Stage 2 — mechanomics layer generator."""
 
+import os
 import shutil
 import zipfile
 
@@ -46,6 +47,10 @@ def test_jpk_enumeration_skips_archival_instrument_bundle(tmp_path):
     copied = tmp_path / "copied-acquisitions"
     copied.mkdir()
     shutil.copy2(acquisition, copied / acquisition.name)
+    # Some Windows shared volumes round copy2's preserved timestamp. Give both
+    # files identical representable metadata, which is this deduplication key.
+    for path in (acquisition, copied / acquisition.name):
+        os.utime(path, (1_700_000_000, 1_700_000_000))
 
     assert enumerate_jpk_files(tmp_path) == [acquisition]
 

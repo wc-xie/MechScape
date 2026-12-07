@@ -8,7 +8,7 @@ const vm = require("node:vm");
 const source = fs.readFileSync(process.env.MECHSCAPE_TEST_MAIN || path.join(__dirname, "../electron/main.cjs"), "utf8");
 const settle = async () => { for (let index = 0; index < 20; index++) await new Promise(setImmediate); };
 
-function boot({ locked = true, holdHealth = false, holdLoad = false } = {}) {
+function boot({ locked = true, holdHealth = false, holdLoad = false, platform = "darwin" } = {}) {
   const app = new EventEmitter();
   const windows = []; const children = []; const errors = []; const health = [];
   const ipc = new Map(); const cookies = []; let cacheClears = 0;
@@ -62,11 +62,11 @@ function boot({ locked = true, holdHealth = false, holdLoad = false } = {}) {
       session: { defaultSession: { clearCache: async () => { cacheClears++; },
         cookies: { set: async (cookie) => cookies.push(cookie) } } },
     },
-    child_process: { spawn: () => {
+    child_process: { spawn: (command, args, options) => {
       const child = new EventEmitter();
-      Object.assign(child, { exitCode: null, signalCode: null, killed: false,
+      Object.assign(child, { command, args, options, exitCode: null, signalCode: null, killed: false,
         stdout: new EventEmitter(), stderr: new EventEmitter(),
-        stdin: { end() { child.stdinEnded = true; } },
+        stdin: options.stdio[0] === "ignore" ? null : { end() { child.stdinEnded = true; } },
         kill() { child.killed = true; } });
       children.push(child); return child;
     } },
@@ -87,7 +87,7 @@ function boot({ locked = true, holdHealth = false, holdLoad = false } = {}) {
   };
   const context = vm.createContext({ require: (name) => modules[name] || require(name),
     __dirname: path.join(__dirname, "../electron"),
-    process: { argv: ["MechScape"], platform: "darwin", pid: 123, resourcesPath: "/app/Resources", env: {} },
+    process: { argv: ["MechScape"], platform, pid: 123, resourcesPath: "/app/Resources", env: {} },
     console: { log() {}, error() {} }, setTimeout, clearTimeout });
   vm.runInContext(source, context, { filename: "electron/main.cjs" });
   return { app, windows, children, errors, ipc, cookies, health,
@@ -214,4 +214,45 @@ test("opening and reopening bypass stale HTTP cache without replacing the sessio
   host.windows[0].close(); host.app.emit("activate"); await settle();
   assert.equal(host.cacheClears(), 2); assert.equal(host.cookies.length, 1);
   assert.equal(host.children.length, 1);
+});
+
+test("Windows launches the bundled executable without stdin and watches Electron's PID", async () => {
+  const host = boot({ platform: "win32" }); await host.start();
+  const child = host.children[0];
+  assert.equal(child.command, path.join("/app/Resources", "sidecar", "mechscape-server", "mechscape-server.exe"));
+  assert.deepEqual(Array.from(child.args.slice(0, 3)), ["--port", "8760", "--token"]);
+  assert.ok(child.args[3].length > 32);
+  assert.equal(child.options.windowsHide, true);
+  assert.deepEqual(Array.from(child.options.stdio), ["ignore", "pipe", "pipe"]);
+  assert.equal(child.stdin, null);
+  assert.equal(child.options.env.MECHSCAPE_PARENT_PID, "123");
+  assert.equal(child.options.env.MECHSCAPE_WEB_DIST, path.join("/app/Resources", "web"));
+  assert.equal(host.windows[0].options.titleBarStyle, "default");
+  assert.equal(host.cookies[0].httpOnly, true);
+  assert.deepEqual(host.errors, []);
+});
+
+test("closing the last Windows window exits and stops the sidecar without an stdin handle", async () => {
+  const host = boot({ platform: "win32" }); await host.start();
+  host.windows[0].close();
+  assert.doesNotThrow(() => host.app.emit("window-all-closed"));
+  assert.equal(host.app.quitCount, 1);
+  assert.equal(host.children[0].killed, true);
+  host.app.emit("activate"); await settle();
+  assert.equal(host.windows.length, 1);
+  assert.equal(host.children.length, 1);
+  assert.deepEqual(host.errors, []);
+});
+
+test("a Windows snapshot association focuses the existing window and delivers the path", async () => {
+  const host = boot({ platform: "win32" }); await host.start();
+  const snapshot = "C:\\Users\\Researcher\\My Experiments\\Kidney.MSCAPE";
+  host.windows[0].minimized = true;
+  host.app.emit("second-instance", {}, ["C:\\Program Files\\MechScape\\MechScape.exe", snapshot]);
+  await settle();
+  assert.equal(host.windows[0].minimized, false);
+  assert.equal(host.windows[0].focusCount, 1);
+  assert.deepEqual(host.windows[0].webContents.sent, [["snapshot:open", snapshot]]);
+  assert.equal(host.children.length, 1);
+  assert.equal(host.windows.length, 1);
 });

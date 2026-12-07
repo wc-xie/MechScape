@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from pathlib import Path, PureWindowsPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -71,7 +71,8 @@ def root_document(path: str | Path) -> tuple[Path, dict] | None:
     if not isinstance(config, dict) or not isinstance(config.get("store_path"), str):
         raise ValueError("Sample project requires a store_path")
     reference = config["store_path"]
-    relative = Path(reference)
+    # Validate the portable manifest syntax independently of the current host.
+    relative = PurePosixPath(reference)
     if relative.is_absolute() or PureWindowsPath(reference).drive or "\\" in reference or ".." in relative.parts:
         raise ValueError("Sample project store must be inside the sample root")
     target = (manifest.parent / relative).resolve()

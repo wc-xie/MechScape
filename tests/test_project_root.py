@@ -154,7 +154,10 @@ def test_new_schema_resolves_missing_paths_relative_to_project(tmp_path):
     assert load_project(path).store_path == tmp_path / "data.mscape.zarr"
 
 
-@pytest.mark.parametrize("reference", ["../other.mscape.zarr", "/tmp/other.mscape.zarr", "C:\\data\\other.mscape.zarr"])
+@pytest.mark.parametrize("reference", [
+    "../other.mscape.zarr", "/tmp/other.mscape.zarr", "C:\\data\\other.mscape.zarr",
+    "C:/data/other.mscape.zarr", "C:other.mscape.zarr", "//server/share/other.mscape.zarr",
+])
 def test_root_store_cannot_escape_sample(tmp_path, reference):
     path = tmp_path / "project.yaml"
     path.write_text(yaml.safe_dump({"sample_project": {"sample_uid": "a" * 16, "acquisition_id": "b" * 16}, "mechscape_project": {"store_path": reference}}))

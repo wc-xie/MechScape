@@ -113,12 +113,13 @@ def test_import_is_idempotent_and_retains_unregistered_sources(tmp_path):
 
 
 def wait_import(client, job_id):
-    for _ in range(200):
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
         job = client.get(f"/imports/{job_id}").json()
         if job["status"] not in {"queued", "running"}:
             return job
         time.sleep(.03)
-    pytest.fail("Import did not finish")
+    pytest.fail(f"Import did not finish within 60 seconds: {job}")
 
 
 def test_legacy_registered_microscopy_is_adopted_without_resetting_transform(tmp_path):

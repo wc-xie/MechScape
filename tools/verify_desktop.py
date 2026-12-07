@@ -89,6 +89,7 @@ def validate(resources, executable, output):
         env = {
             **os.environ,
             "MECHSCAPE_PARENT_PIPE": "1",
+            "MECHSCAPE_PARENT_PID": str(os.getpid()),
             "MECHSCAPE_WEB_DIST": str(resources / "web"),
             "MECHSCAPE_PLUGIN_HOME": str(output / "plugins"),
             "MPLCONFIGDIR": str(output / "matplotlib"),
@@ -97,7 +98,6 @@ def validate(resources, executable, output):
         for name in [
             "PYTHONPATH",
             "PYTHONHOME",
-            "MECHSCAPE_PARENT_PID",
             "VITE_DEV_SERVER_URL",
             "VITE_MECHSCAPE_TOKEN",
         ]:
@@ -133,13 +133,15 @@ def validate(resources, executable, output):
             process = subprocess.Popen(
                 [str(executable), "--port", str(port), "--token", token],
                 cwd=resources,
-                stdin=subprocess.PIPE,
+                stdin=subprocess.DEVNULL if os.name == "nt" else subprocess.PIPE,
                 stdout=log,
                 stderr=log,
                 env=env,
+                creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
             )
             try:
-                for _ in range(100):
+                deadline = time.monotonic() + 120
+                while time.monotonic() < deadline:
                     try:
                         assert request("/")["version"] == __version__
                         break
@@ -283,6 +285,10 @@ def validate(resources, executable, output):
             finally:
                 if process.stdin:
                     process.stdin.close()
+                # Windows watches this verifier's PID, which remains alive for
+                # phase two. Match Electron's explicit service shutdown here.
+                if os.name == "nt" and process.poll() is None:
+                    process.terminate()
                 try:
                     process.wait(timeout=20)
                 except subprocess.TimeoutExpired:

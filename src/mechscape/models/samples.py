@@ -1,5 +1,5 @@
 from __future__ import annotations
-from pathlib import Path, PureWindowsPath
+from pathlib import PurePosixPath, PureWindowsPath
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 Modality = Literal["mechanomics", "histology", "multiplex_if", "spatial_transcriptomics", "spatial_metabolomics", "single_cell"]
@@ -20,7 +20,10 @@ class AcquisitionSource(BaseModel):
     @field_validator("path")
     @classmethod
     def relative_path(cls, value: str) -> str:
-        if not value or "\\" in value or Path(value).is_absolute() or PureWindowsPath(value).drive or ".." in Path(value).parts:
+        # Manifest references use POSIX separators, including on Windows where
+        # a slash-rooted native Path has no drive and is not considered absolute.
+        reference = PurePosixPath(value)
+        if not value or "\\" in value or reference.is_absolute() or PureWindowsPath(value).drive or ".." in reference.parts:
             raise ValueError("Source paths must be relative to the dataset root and cannot escape it")
         return value
 

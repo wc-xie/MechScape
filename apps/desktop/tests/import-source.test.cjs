@@ -1,6 +1,18 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { withRawSource } = require("../src/features/import/sourceSettings.ts");
+const fs = require("node:fs");
+const path = require("node:path");
+const Module = require("node:module");
+const ts = require("typescript");
+
+const filename = path.resolve(__dirname, "../src/features/import/sourceSettings.ts");
+const compiled = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+const settingsModule = new Module(filename, module);
+settingsModule.paths = Module._nodeModulePaths(path.dirname(filename));
+settingsModule._compile(compiled, filename);
+const { withRawSource } = settingsModule.exports;
 
 test("switching raw folders clears sample binding and detected scientific inputs", () => {
   const before = {source_folder: "/sample-a", sample_id: "A", sample_manifest: "/catalog/a.yaml", acquisition_id: "a",

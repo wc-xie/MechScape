@@ -24,6 +24,12 @@ def _remove_appledouble(path: Path) -> None:
 
 
 def _python_in(prefix: Path) -> Path:
+    if os.name == "nt":
+        # stdlib/uv virtual environments use Scripts; conda environments keep
+        # the interpreter directly in their environment prefix.
+        virtualenv_python = prefix / "Scripts" / "python.exe"
+        if virtualenv_python.is_file():
+            return virtualenv_python
     return prefix / ("python.exe" if os.name == "nt" else "bin/python")
 
 
@@ -75,8 +81,8 @@ def resolve_python() -> Path:
 
 
 def main() -> None:
-    shutil.rmtree(OUTPUT, ignore_errors=True)
     python_executable = resolve_python()
+    shutil.rmtree(OUTPUT, ignore_errors=True)
     work_root = Path(tempfile.mkdtemp(prefix="mechscape-pyinstaller-"))
     print(f"Building sidecar with {python_executable}")
     command = [
